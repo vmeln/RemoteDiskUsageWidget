@@ -1,0 +1,44 @@
+<Window x:Class="RemoteDiskWidget.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:RemoteDiskWidget.Views"
+        mc:Ignorable="d" Icon="pack://application:,,,/icon.ico"
+        Title="Remote Disk Widget" Height="200" Width="Auto" SizeToContent="WidthAndHeight"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    
+    <Window.Resources>
+        <!-- Light Theme Fallback -->
+        <SolidColorBrush x:Key="WidgetBackgroundBrush" Color="#EEFFFFFF"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#333333"/>
+        <SolidColorBrush x:Key="SubTextBrush" Color="#666666"/>
+        <SolidColorBrush x:Key="GaugeBackgroundBrush" Color="#DDDDDD"/>
+        <SolidColorBrush x:Key="GaugeForegroundBrush" Color="#0078D7"/>
+    </Window.Resources>
+    
+    <Border Background="{DynamicResource WidgetBackgroundBrush}" CornerRadius="15" Padding="15" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.3"/>
+        </Border.Effect>
+        <StackPanel Orientation="Vertical">
+            <ItemsControl ItemsSource="{Binding Drives}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <views:CircularGauge Width="120" Height="120" Margin="5"
+                                             Percentage="{Binding PercentageUsed}"
+                                             FreeSpaceText="{Binding FreeFormatted, StringFormat='Free: \{0\}'}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+            <TextBlock Text="{Binding StatusMessage}" FontSize="10" Foreground="{DynamicResource SubTextBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,15 @@
+<Application x:Class="RemoteDiskWidget.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tb="http://www.hardcodet.net/taskbar"
+             xmlns:local="clr-namespace:RemoteDiskWidget">
+    <Application.Resources>
+        <ContextMenu x:Key="TrayMenu" Opened="TrayMenu_Opened">
+            <MenuItem Header="Refresh" Click="Refresh_Click"/>
+            <MenuItem Header="Settings" Click="Settings_Click"/>
+            <MenuItem Header="Run on Startup" IsCheckable="True" Click="Startup_Click"/>
+            <Separator />
+            <MenuItem Header="Exit" Click="Exit_Click"/>
+        </ContextMenu>
+    </Application.Resources>
+</Application>

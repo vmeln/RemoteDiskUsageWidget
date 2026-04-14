@@ -1,0 +1,12 @@
+# Visual Studio / .NET core
+.vs/
+[Oo]bj/
+[Bb]in/
+*.user
+*.suo
+*.userprefs
+*.DS_Store
+*.dbmdl
+*.jfm
+*.pfx
+*.publishsettings
