@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" Icon="pack://application:,,,/icon.ico"
-        Title="Settings - Remote Disk Widget" Height="450" Width="400" WindowStartupLocation="CenterScreen">
+        Title="Settings - Remote Disk Widget" Height="550" Width="400" WindowStartupLocation="CenterScreen">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
@@ -13,37 +13,39 @@
 
         <TabControl Grid.Row="0">
             <TabItem Header="Connection">
-                <StackPanel Margin="10">
-                    <TextBlock Text="Host (IP or Domain):" Margin="0,0,0,5" />
-                    <TextBox Text="{Binding Settings.Host}" Margin="0,0,0,10" />
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="Host (IP or Domain):" Margin="0,0,0,5" />
+                        <TextBox Text="{Binding Settings.Host}" Margin="0,0,0,10" />
 
-                    <TextBlock Text="Port:" Margin="0,0,0,5" />
-                    <TextBox Text="{Binding Settings.Port}" Margin="0,0,0,10" />
+                        <TextBlock Text="Port:" Margin="0,0,0,5" />
+                        <TextBox Text="{Binding Settings.Port}" Margin="0,0,0,10" />
 
-                    <TextBlock Text="Username:" Margin="0,0,0,5" />
-                    <TextBox Text="{Binding Settings.Username}" Margin="0,0,0,10" />
+                        <TextBlock Text="Username:" Margin="0,0,0,5" />
+                        <TextBox Text="{Binding Settings.Username}" Margin="0,0,0,10" />
 
-                    <TextBlock Text="Password:" Margin="0,0,0,5" />
-                    <PasswordBox x:Name="SshPasswordBox" Margin="0,0,0,10" />
+                        <TextBlock Text="Password:" Margin="0,0,0,5" />
+                        <PasswordBox x:Name="SshPasswordBox" Margin="0,0,0,10" />
 
-                    <TextBlock Text="Private Key Path:" Margin="0,0,0,5" />
-                    <Grid Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBox Grid.Column="0" Text="{Binding Settings.PrivateKeyPath}" />
-                        <Button Grid.Column="1" Content="..." Width="30" Margin="5,0,0,0" Click="BrowseKey_Click" />
-                    </Grid>
+                        <TextBlock Text="Private Key Path:" Margin="0,0,0,5" />
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="{Binding Settings.PrivateKeyPath}" />
+                            <Button Grid.Column="1" Content="..." Width="30" Margin="5,0,0,0" Click="BrowseKey_Click" />
+                        </Grid>
 
-                    <TextBlock Text="Refresh Interval (Seconds):" Margin="0,0,0,5" />
-                    <TextBox Text="{Binding Settings.RefreshIntervalSeconds}" Margin="0,0,0,15" />
+                        <TextBlock Text="Refresh Interval (Seconds):" Margin="0,0,0,5" />
+                        <TextBox Text="{Binding Settings.RefreshIntervalSeconds}" Margin="0,0,0,15" />
 
-                    <CheckBox Content="Launch on Windows Startup" IsChecked="{Binding RunOnStartup}" Margin="0,0,0,15" />
+                        <CheckBox Content="Launch on Windows Startup" IsChecked="{Binding RunOnStartup}" Margin="0,0,0,15" />
 
-                    <Button Content="Test Connection &amp; Load Drives" Click="TestConnection_Click" Padding="5" />
-                    <TextBlock Text="{Binding TestResult}" Margin="0,5,0,0" FontWeight="Bold" />
-                </StackPanel>
+                        <Button Content="Test Connection &amp; Load Drives" Click="TestConnection_Click" Padding="5" />
+                        <TextBlock Text="{Binding TestResult}" Margin="0,5,0,0" FontWeight="Bold" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
             
             <TabItem Header="Drives">

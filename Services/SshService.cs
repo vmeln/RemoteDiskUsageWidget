@@ -24,9 +24,20 @@ namespace RemoteDiskWidget.Services
 
             AuthenticationMethod authMethod;
             
-            if (!string.IsNullOrWhiteSpace(settings.PrivateKeyPath) && System.IO.File.Exists(settings.PrivateKeyPath))
+            string keyPath = string.IsNullOrWhiteSpace(settings.PrivateKeyPath) ? string.Empty : settings.PrivateKeyPath.Trim(' ', '"', '\'');
+
+            if (!string.IsNullOrWhiteSpace(keyPath) && System.IO.File.Exists(keyPath))
             {
-                var privateKeyFile = new PrivateKeyFile(settings.PrivateKeyPath);
+                string plainPassword = SecurityHelper.Decrypt(settings.EncryptedPassword);
+                PrivateKeyFile privateKeyFile;
+                if (!string.IsNullOrEmpty(plainPassword))
+                {
+                    privateKeyFile = new PrivateKeyFile(keyPath, plainPassword);
+                }
+                else
+                {
+                    privateKeyFile = new PrivateKeyFile(keyPath);
+                }
                 authMethod = new PrivateKeyAuthenticationMethod(settings.Username, privateKeyFile);
             }
             else
@@ -44,13 +55,13 @@ namespace RemoteDiskWidget.Services
             return await Task.Run(() =>
             {
                 var diskInfos = new List<DiskInfo>();
-                var connectionInfo = GetConnectionInfo();
-
-                if (connectionInfo == null)
-                    return diskInfos;
 
                 try
                 {
+                    var connectionInfo = GetConnectionInfo();
+                    if (connectionInfo == null)
+                        return diskInfos;
+
                     using (var client = new SshClient(connectionInfo))
                     {
                         client.Connect();
@@ -92,26 +103,26 @@ namespace RemoteDiskWidget.Services
             });
         }
         
-        public async Task<bool> TestConnectionAsync()
+        public async Task<(bool Success, string ErrorMessage)> TestConnectionAsync()
         {
             return await Task.Run(() =>
             {
-                var connectionInfo = GetConnectionInfo();
-                if (connectionInfo == null) return false;
-
                 try
                 {
+                    var connectionInfo = GetConnectionInfo();
+                    if (connectionInfo == null) return (false, "Missing host or username.");
+
                     using (var client = new SshClient(connectionInfo))
                     {
                         client.Connect();
                         bool isConnected = client.IsConnected;
                         client.Disconnect();
-                        return isConnected;
+                        return (isConnected, isConnected ? string.Empty : "Failed to connect.");
                     }
                 }
-                catch
+                catch (Exception ex)
                 {
-                    return false;
+                    return (false, ex.Message);
                 }
             });
         }

@@ -44,7 +44,8 @@ namespace RemoteDiskWidget.Views
         {
             if (d is CircularGauge gauge)
             {
-                gauge.SubText.Text = gauge.FreeSpaceText;
+                // Removed the SubText so the free gauge is hidden
+                gauge.SubText.Visibility = Visibility.Collapsed;
             }
         }
 

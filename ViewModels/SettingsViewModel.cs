@@ -13,6 +13,7 @@ namespace RemoteDiskWidget.ViewModels
     {
         private readonly SettingsService _settingsService;
         private readonly SshService _sshService;
+        private bool _drivesLoaded = false;
 
         [ObservableProperty]
         private AppSettings _settings;
@@ -59,10 +60,10 @@ namespace RemoteDiskWidget.ViewModels
             // Temporary save to allow SSH service to pick up changes
             _settingsService.SaveSettings();
 
-            bool success = await _sshService.TestConnectionAsync();
-            TestResult = success ? "Success!" : "Failed to connect.";
+            var result = await _sshService.TestConnectionAsync();
+            TestResult = result.Success ? "Success!" : $"Failed: {result.ErrorMessage}";
 
-            if (success)
+            if (result.Success)
             {
                 await LoadDrivesAsync();
             }
@@ -71,8 +72,13 @@ namespace RemoteDiskWidget.ViewModels
         [RelayCommand]
         public void Save()
         {
-            // Update selected drives
-            Settings.SelectedDrives = AvailableDrives.Where(d => d.IsSelected).Select(d => d.MountPoint).ToList();
+            // Update selected drives ONLY if we loaded them. 
+            // Otherwise we would wipe out the user's previously saved drives.
+            if (_drivesLoaded)
+            {
+                Settings.SelectedDrives = AvailableDrives.Where(d => d.IsSelected).Select(d => d.MountPoint).ToList();
+            }
+
             _settingsService.SaveSettings();
             
             if (Application.Current.MainWindow?.DataContext is MainViewModel mainVm)
@@ -97,6 +103,7 @@ namespace RemoteDiskWidget.ViewModels
                     IsSelected = Settings.SelectedDrives.Contains(d.MountPoint)
                 });
             }
+            _drivesLoaded = true;
         }
     }
 

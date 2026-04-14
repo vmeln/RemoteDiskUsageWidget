@@ -70,17 +70,24 @@ namespace RemoteDiskWidget.ViewModels
                 var selectedMounts = _settingsService.CurrentSettings.SelectedDrives;
                 var filtered = allDrives.Where(d => selectedMounts.Contains(d.MountPoint)).ToList();
 
-                Drives.Clear();
-                foreach (var d in filtered)
+                if (filtered.Count == 0)
                 {
-                    Drives.Add(d);
+                    StatusMessage = $"No selected drives found (Total: {allDrives.Count})";
+                    IsError = true;
                 }
-
-                StatusMessage = $"Updated: {DateTime.Now:HH:mm}";
+                else
+                {
+                    Drives.Clear();
+                    foreach (var d in filtered)
+                    {
+                        Drives.Add(d);
+                    }
+                    StatusMessage = $"Updated: {DateTime.Now:HH:mm}";
+                }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                StatusMessage = "Error connecting";
+                StatusMessage = $"Error: {ex.Message}";
                 IsError = true;
             }
         }
